@@ -6,9 +6,11 @@
 
 </div>
 
-![receipts show: "Fixed all 9 files" is short, "Tests pass" and "I pushed the branch" are unbacked, 3 problems in one turn](https://raw.githubusercontent.com/sudhanshu1402/receipts/main/assets/demo.svg)
+# Did the tests actually pass?
 
-A Claude Code plugin and CLI that verifies what an AI coding agent claimed against the tool calls in its own session transcript. Catches agent hallucination, false test-pass claims and phantom git pushes, from a `Stop` hook, for zero context tokens.
+This CLI and Claude Code plugin compares an agent’s final answer with its session transcript. Follow a claim from [extraction](src/claim.js) to [analysis](src/analyze.js), or [run the check locally](#runnable-check). A missing record means the claim lacks evidence in this session.
+
+![receipts show: "Fixed all 9 files" is short, "Tests pass" and "I pushed the branch" are unbacked, 3 problems in one turn](https://raw.githubusercontent.com/sudhanshu1402/receipts/main/assets/demo.svg)
 
 ![An agent claims tests pass; Claude Code writes the session transcript to disk; receipts compares the claim against the recorded tool calls and either stays silent or exits 2](https://raw.githubusercontent.com/sudhanshu1402/receipts/main/assets/flow.svg)
 
