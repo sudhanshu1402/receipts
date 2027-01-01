@@ -38,7 +38,10 @@ export default {
     const weak = action.weak || !FIRST_PERSON.test(sentence);
 
     if (!hit) {
-      return { verdict: 'unbacked', detail: `no successful ${action.label}`, weak };
+      const requested = bashCalls([...evidence, ...(context.cumulative ?? [])])
+        .some(call => action.needs.test(String(call.input?.command ?? '')));
+      const detail = requested ? `no successful ${action.label}` : `no ${action.label}`;
+      return { verdict: 'unbacked', detail, weak };
     }
     return { verdict: 'ok', detail: hit.split('\n')[0].slice(0, 40), weak };
   },
