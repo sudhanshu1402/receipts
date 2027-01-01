@@ -119,6 +119,7 @@ export function toEvents(records, { sidechain = false } = {}) {
   for (const event of events) {
     if (event.kind !== TOOL_USE) continue;
     const result = resultById.get(event.id);
+    event.hasResult = Boolean(result);
     event.isError = result?.isError ?? false;
     event.denied = result?.denied ?? false;
     event.agentId = result?.agentId ?? null;

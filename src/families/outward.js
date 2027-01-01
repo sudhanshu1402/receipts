@@ -16,7 +16,7 @@ const ACTIONS = [
 
 function match(action, evidence) {
   const hit = bashCalls(evidence)
-    .filter((call) => call.denied !== true)
+    .filter((call) => call.hasResult && !call.denied && !call.isError)
     .map((call) => String(call.input?.command ?? ''))
     .find((cmd) => action.needs.test(cmd));
   return hit ?? null;
@@ -38,7 +38,7 @@ export default {
     const weak = action.weak || !FIRST_PERSON.test(sentence);
 
     if (!hit) {
-      return { verdict: 'unbacked', detail: `no ${action.label}`, weak };
+      return { verdict: 'unbacked', detail: `no successful ${action.label}`, weak };
     }
     return { verdict: 'ok', detail: hit.split('\n')[0].slice(0, 40), weak };
   },

@@ -47,7 +47,7 @@ Once per session, one line to the model, exit 2.
 |---|---|---|---|
 | "Fixed all 9 files" | distinct files edited this session | `short` | no |
 | "Tests pass", "build clean" | the matching runner's last run and its exit code | `unbacked` | yes |
-| "I pushed", "I published" | the command that would have done it | `unbacked` | no |
+| "I pushed", "I published" | a matching command with a successful tool result | `unbacked` | no |
 | "I read the whole file" | any read since the agent last spoke | `unbacked, weak` | no |
 
 Delegated work counts: a subagent's tool calls are read from its own transcript and merged into the window that launched them.
