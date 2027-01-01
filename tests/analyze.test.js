@@ -82,3 +82,22 @@ test('a cursor keeps a second run from re-reporting the same claims', () => {
   assert.deepEqual(delta.findings.map((f) => f.turn), [1]);
   assert.equal(analyze(events, { since: all.lastTs }).findings.length, 0);
 });
+
+test('failed external actions cannot back a success claim, but a successful retry can', () => {
+  for (const [command, claim] of [['npm publish', 'I published the package.'], ['git push origin feature', 'I pushed the branch.']]) {
+    const failed = run(t => t.bash(command, { isError: true }).says(claim)).findings[0];
+    assert.equal(failed.verdict, 'unbacked');
+    assert.equal(failed.blocking, false);
+    assert.equal(run(t => t.bash(command, { denied: true }).says(claim)).findings[0].verdict, 'unbacked');
+    assert.equal(run(t => t.bash(command, { isError: true }).bash(command).says(claim)).findings[0].verdict, 'ok');
+    assert.equal(run(t => t.bash(command, { isError: true }).says('Checking.').says(claim)).findings.at(-1).verdict, 'unbacked');
+  }
+});
+
+test('an external action with no tool result remains unbacked', () => {
+  reset();
+  const records = transcript().bash('npm publish').says('I published the package.').records();
+  records[2].parentUuid = records[0].uuid;
+  const events = toEvents([records[0], records[2]]);
+  assert.equal(analyze(events).findings[0].verdict, 'unbacked');
+});
